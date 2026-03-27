@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ふかせ調剤薬局のヘルシーライフ情報。二十四節気・地域情報・本の紹介・健康レシピなど、健康に役立つ情報をお届けします。">
+  <meta property="og:title" content="ヘルシーライフ情報 | ふかせ調剤薬局">
+  <meta property="og:type" content="website">
+  <title>ヘルシーライフ情報 | ふかせ調剤薬局</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <div class="header-logo">
+        <a href="index.html">
+          <span class="logo-icon">&#9670;</span>
+          <div class="logo-text">
+            <span class="logo-main">ヘルシーライフクラブ</span>
+            <span class="logo-sub">ふかせ調剤薬局</span>
+          </div>
+        </a>
+      </div>
+      <nav class="nav" id="nav">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">HOME</a></li>
+          <li><a href="news.html" class="nav-link">お知らせ</a></li>
+          <li><a href="about.html" class="nav-link">企業概要</a></li>
+          <li><a href="access.html" class="nav-link">アクセス</a></li>
+          <li><a href="contact.html" class="nav-link nav-contact">お問い合わせ</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="メニューを開く" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ヒーロー -->
+  <section class="hero">
+
+    <!-- 左カラム：投薬風景 -->
+    <div class="hero-left">
+      <img
+        src="images/投薬風景.png"
+        alt="薬剤師が患者に薬を渡している様子"
+        class="hero-img-main"
+      >
+    </div>
+
+    <!-- 右カラム -->
+    <div class="hero-right">
+
+      <!-- テキストエリア（右上） -->
+      <div class="hero-text">
+        <p class="hero-eyebrow">Fukase Pharmacy — Yamagata, Gifu</p>
+        <h1 class="hero-title">
+          わたしたちは<br>
+          <em class="hero-title-accent">"くらしに寄り添う"</em><br>
+          薬局です。
+        </h1>
+        <p class="hero-desc">
+          体の不調は、一人ひとり異なります。<br>
+          だからこそ、お薬のことだけでなく、<br>
+          生活習慣や食事のことまで、<br>
+          気軽に話せる場所でありたい。<br><br>
+          ふかせ調剤薬局は、地域の皆さまの健康を<br>
+          身近なところから支える、<br>
+          かかりつけ薬局を目指しています。
+        </p>
+        <div class="hero-actions">
+          <a href="#articles" class="hero-cta">健康情報を見る</a>
+          <a href="contact.html" class="hero-link">
+            お問い合わせ
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 外観画像（右下・時間帯で切り替え） -->
+      <div class="hero-img-sub-wrap">
+        <img
+          src="images/薬局外観.jpeg"
+          alt="ふかせ調剤薬局 外観"
+          class="hero-img-sub"
+        >
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- メインコンテンツ -->
+  <main class="main" id="articles">
+    <div class="container">
+
+      <!-- 検索バー -->
+      <div class="search-bar">
+        <div class="search-box">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" class="search-input" placeholder="キーワードで検索..." aria-label="記事を検索">
+        </div>
+        <div class="search-meta">
+          <span class="result-info"><strong id="article-count">15</strong> 件</span>
+        </div>
+      </div>
+
+      <!-- カテゴリータブ -->
+      <div class="cat-tabs" id="cat-tabs">
+        <button class="cat-tab active" data-cat="all">すべて</button>
+        <button class="cat-tab" data-cat="disease">病気・予防</button>
+        <button class="cat-tab" data-cat="food">食事・栄養</button>
+        <button class="cat-tab" data-cat="lifestyle">生活習慣</button>
+      </div>
+
+      <!-- 記事グリッド -->
+      <div class="article-grid" id="article-grid">
+
+        <!-- 花粉症対策 -->
+        <article class="card" data-category="disease">
+          <a href="detail.html?id=11" class="card-link">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1462275646964-a0e3386b89fa?w=800&h=450&fit=crop&q=80" alt="花粉症対策のイメージ" class="card-img" loading="lazy">
+            </div>
+            <div class="card-body">
+              <time class="card-date" datetime="2026-03-25">2026.03.25</time>
+              <h2 class="card-title">花粉シーズン到来！日常生活でできる花粉症対策まとめ</h2>
+              <p class="card-desc">くしゃみ・鼻水・目のかゆみ…つらい花粉症の症状を和らげるために、毎日の生活習慣でできる効果的な対策をご紹介します。</p>
+              <span class="card-more">続きを読む →</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-category="disease">
+          <a href="detail.html?id=12" class="card-link">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&h=450&fit=crop&q=80" alt="感染症対策のイメージ" class="card-img" loading="lazy">
+            </div>
+            <div class="card-body">
+              <time class="card-date" datetime="2026-03-24">2026.03.24</time>
+              <h2 class="card-title">インフルエンザ・感染症を防ぐ！日常でできる感染対策5選</h2>
+              <p class="card-desc">ウイルスや細菌による感染症は、日常の小さな習慣で大きく予防できます。手洗い・換気・免疫力アップなど、今日から始められる対策をご紹介。</p>
+              <span class="card-more">続きを読む →</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-category="food">
+          <a href="detail.html?id=13" class="card-link">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=800&h=450&fit=crop&q=80" alt="栄養バランスのイメージ" class="card-img" loading="lazy">
+            </div>
+            <div class="card-body">
+              <time class="card-date" datetime="2026-03-22">2026.03.22</time>
+              <h2 class="card-title">毎日の食事で健康をつくる。栄養バランスの基本を知ろう</h2>
+              <p class="card-desc">「何を食べればいいかわからない」という方へ。体に必要な栄養素と、無理なく続けられるバランスの良い食事の取り方をわかりやすく解説します。</p>
+              <span class="card-more">続きを読む →</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-category="lifestyle">
+          <a href="detail.html?id=14" class="card-link">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=450&fit=crop&q=80" alt="睡眠のイメージ" class="card-img" loading="lazy">
+            </div>
+            <div class="card-body">
+              <time class="card-date" datetime="2026-03-20">2026.03.20</time>
+              <h2 class="card-title">ぐっすり眠れていますか？睡眠の質を上げる生活習慣</h2>
+              <p class="card-desc">睡眠不足は免疫力低下・生活習慣病・メンタル不調など多くの問題に関係します。質の良い睡眠を得るための具体的な方法をお伝えします。</p>
+              <span class="card-more">続きを読む →</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-category="lifestyle">
+          <a href="detail.html?id=15" class="card-link">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&h=450&fit=crop&q=80" alt="運動のイメージ" class="card-img" loading="lazy">
+            </div>
+            <div class="card-body">
+              <time class="card-date" datetime="2026-03-18">2026.03.18</time>
+              <h2 class="card-title">運動習慣で変わる体と心。無理なく続けるための3つのコツ</h2>
+              <p class="card-desc">科学的根拠に基づいた運動の健康効果と、忙しい毎日でも続けられる運動習慣の作り方をご紹介します。</p>
+              <span class="card-more">続きを読む →</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-category="food">
+          <a href="detail.html?id=16" class="card-link">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=800&h=450&fit=crop&q=80" alt="水分補給のイメージ" class="card-img" loading="lazy">
+            </div>
+            <div class="card-body">
+              <time class="card-date" datetime="2026-03-15">2026.03.15</time>
+              <h2 class="card-title">水分補給の新常識。1日に必要な水の量と正しい飲み方</h2>
+              <p class="card-desc">「のどが渇いたら飲む」では遅い！脱水症状は自覚しにくいもの。健康維持に欠かせない正しい水分補給の方法と飲み物の選び方をまとめました。</p>
+              <span class="card-more">続きを読む →</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-category="food">
+          <a href="detail.html?id=17" class="card-link">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?w=800&h=450&fit=crop&q=80" alt="腸内環境のイメージ" class="card-img" loading="lazy">
+            </div>
+            <div class="card-body">
+              <time class="card-date" datetime="2026-03-12">2026.03.12</time>
+              <h2 class="card-title">腸は第二の脳。腸内環境を整えて免疫力と心の健康を守ろう</h2>
+              <p class="card-desc">腸内細菌のバランスは免疫機能だけでなく、気分や精神状態にも影響します。発酵食品や食物繊維で腸内環境を整える腸活のポイントを解説します。</p>
+              <span class="card-more">続きを読む →</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-category="disease">
+          <a href="detail.html?id=18" class="card-link">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=800&h=450&fit=crop&q=80" alt="血圧管理のイメージ" class="card-img" loading="lazy">
+            </div>
+            <div class="card-body">
+              <time class="card-date" datetime="2026-03-10">2026.03.10</time>
+              <h2 class="card-title">血圧が気になる方へ。高血圧を予防・改善する生活習慣</h2>
+              <p class="card-desc">日本人の約3人に1人が高血圧といわれています。自覚症状がない「サイレントキラー」から体を守るための食事・運動・生活習慣を解説します。</p>
+              <span class="card-more">続きを読む →</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-category="lifestyle">
+          <a href="detail.html?id=19" class="card-link">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&h=450&fit=crop&q=80" alt="ストレスケアのイメージ" class="card-img" loading="lazy">
+            </div>
+            <div class="card-body">
+              <time class="card-date" datetime="2026-03-08">2026.03.08</time>
+              <h2 class="card-title">ストレスと上手に付き合う。心の健康を守るセルフケア術</h2>
+              <p class="card-desc">大切なのはストレスをためない仕組みづくり。日常に取り入れやすいメンタルケアの方法と、心のサインの見つけ方を紹介します。</p>
+              <span class="card-more">続きを読む →</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-category="disease">
+          <a href="detail.html?id=20" class="card-link">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=800&h=450&fit=crop&q=80" alt="骨の健康のイメージ" class="card-img" loading="lazy">
+            </div>
+            <div class="card-body">
+              <time class="card-date" datetime="2026-03-05">2026.03.05</time>
+              <h2 class="card-title">骨を守る食事と運動。骨粗しょう症を予防して元気に年を重ねよう</h2>
+              <p class="card-desc">骨粗しょう症は骨密度が低下し骨折リスクが高まる病気。日常の食事と運動習慣で大きく予防できます。今日からできる骨の守り方を解説します。</p>
+              <span class="card-more">続きを読む →</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-category="lifestyle">
+          <a href="detail.html?id=21" class="card-link">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1580234811497-9df7fd2f357e?w=800&h=450&fit=crop&q=80" alt="眼精疲労のイメージ" class="card-img" loading="lazy">
+            </div>
+            <div class="card-body">
+              <time class="card-date" datetime="2026-03-23">2026.03.23</time>
+              <h2 class="card-title">スマホ・PC疲れに注意！眼精疲労を和らげるセルフケア</h2>
+              <p class="card-desc">長時間のスマホやパソコン使用で目がかすむ・重い・痛いと感じたら眼精疲労のサイン。目の休め方や栄養補給など、日常でできるケアをご紹介します。</p>
+              <span class="card-more">続きを読む →</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-category="disease">
+          <a href="detail.html?id=22" class="card-link">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&h=450&fit=crop&q=80" alt="糖尿病予防のイメージ" class="card-img" loading="lazy">
+            </div>
+            <div class="card-body">
+              <time class="card-date" datetime="2026-03-21">2026.03.21</time>
+              <h2 class="card-title">糖尿病を予防する食生活。血糖値を上げにくい食事のコツ</h2>
+              <p class="card-desc">糖尿病は日本人に急増中の生活習慣病。血糖値を安定させる食べ方・食べる順番・おすすめ食材を薬剤師がわかりやすく解説します。</p>
+              <span class="card-more">続きを読む →</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-category="lifestyle">
+          <a href="detail.html?id=23" class="card-link">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&h=450&fit=crop&q=80" alt="腰痛・肩こりのイメージ" class="card-img" loading="lazy">
+            </div>
+            <div class="card-body">
+              <time class="card-date" datetime="2026-03-19">2026.03.19</time>
+              <h2 class="card-title">腰痛・肩こりを根本から改善！姿勢と筋力のセルフチェック</h2>
+              <p class="card-desc">慢性的な腰痛や肩こりは、日常の姿勢や筋力低下が原因のことも。正しい姿勢の作り方と、自宅でできるストレッチ・筋トレで痛みにさよならしましょう。</p>
+              <span class="card-more">続きを読む →</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-category="food">
+          <a href="detail.html?id=24" class="card-link">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1556228578-567ba127e37f?w=800&h=450&fit=crop&q=80" alt="美肌・スキンケアのイメージ" class="card-img" loading="lazy">
+            </div>
+            <div class="card-body">
+              <time class="card-date" datetime="2026-03-17">2026.03.17</time>
+              <h2 class="card-title">内側から輝く美肌へ。スキンケアと食事で肌を整えるヒント</h2>
+              <p class="card-desc">肌荒れ・乾燥・ニキビは生活習慣のサインかもしれません。外側のスキンケアだけでなく、食事・睡眠・水分補給で内側から肌を整える方法をご紹介。</p>
+              <span class="card-more">続きを読む →</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="card" data-category="disease">
+          <a href="detail.html?id=25" class="card-link">
+            <div class="card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800&h=450&fit=crop&q=80" alt="免疫力アップのイメージ" class="card-img" loading="lazy">
+            </div>
+            <div class="card-body">
+              <time class="card-date" datetime="2026-03-16">2026.03.16</time>
+              <h2 class="card-title">免疫力を高める生活習慣。風邪をひきにくい体づくりのポイント</h2>
+              <p class="card-desc">免疫力が高い人は風邪をひきにくく、回復も早い。腸内環境・睡眠・適度な運動・ビタミン摂取など、免疫力アップにつながる習慣を詳しく解説します。</p>
+              <span class="card-more">続きを読む →</span>
+            </div>
+          </a>
+        </article>
+
+      </div>
+
+      <div class="pagination" id="pagination"></div>
+
+    </div>
+  </main>
+
+  <!-- CTAバナー -->
+  <section class="cta-banner">
+    <div class="cta-inner">
+      <div class="cta-text">
+        <h2 class="cta-title">お薬・健康のご相談はお気軽に</h2>
+        <p class="cta-desc">ふかせ調剤薬局では、薬剤師が丁寧にサポートします。</p>
+      </div>
+      <div class="cta-actions">
+        <a href="contact.html" class="cta-btn cta-btn--primary">お問い合わせ</a>
+        <a href="access.html" class="cta-btn cta-btn--outline">アクセスを見る</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo-wrap">
+            <span class="logo-icon">&#9670;</span>
+            <div class="logo-text">
+              <span class="logo-main">ヘルシーライフクラブ</span>
+              <span class="logo-sub">ふかせ調剤薬局</span>
+            </div>
+          </div>
+          <p class="footer-tagline">毎日の健康づくりをサポートする<br>地域密着型の調剤薬局です。</p>
+          <address class="footer-address">
+            〒501-2104 岐阜県山県市東深瀬664-6<br>
+            TEL: <a href="tel:0581230355">0581-23-0355</a>
+          </address>
+        </div>
+        <nav class="footer-nav-cols">
+          <div class="footer-nav-col">
+            <p class="footer-nav-heading">サイトメニュー</p>
+            <ul>
+              <li><a href="index.html">HOME</a></li>
+              <li><a href="news.html">お知らせ</a></li>
+              <li><a href="about.html">企業概要</a></li>
+              <li><a href="access.html">アクセス</a></li>
+              <li><a href="contact.html">お問い合わせ</a></li>
+            </ul>
+          </div>
+          <div class="footer-nav-col">
+            <p class="footer-nav-heading">記事カテゴリー</p>
+            <ul>
+              <li><a href="index.html#articles">すべての記事</a></li>
+              <li><a href="index.html?category=24seasons#articles">二十四節気</a></li>
+              <li><a href="index.html?category=local#articles">わが街じまん</a></li>
+              <li><a href="index.html?category=book#articles">今月何読もう</a></li>
+              <li><a href="index.html?category=recipe#articles">ゲンキレシピ</a></li>
+            </ul>
+          </div>
+          <div class="footer-nav-col">
+            <p class="footer-nav-heading">営業時間</p>
+            <ul class="footer-hours">
+              <li><span>月・火・水・金</span><span>8:30〜13:00 / 15:00〜19:00</span></li>
+              <li><span>木曜日</span><span>8:30〜16:30</span></li>
+              <li><span>土曜日</span><span>8:30〜12:30</span></li>
+              <li class="closed"><span>日・祝</span><span>休診</span></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 キュアサポート株式会社 / ふかせ調剤薬局 All Rights Reserved.</p>
+        <a href="#" class="footer-privacy">プライバシーポリシー</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="articles.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

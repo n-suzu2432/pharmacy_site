@@ -1,0 +1,127 @@
+/* ===========================
+   詳細ページ専用スタイル
+=========================== */
+
+.detail-container {
+  max-width: 800px;
+  padding-top: 40px;
+  padding-bottom: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* 記事ヘッダー */
+.detail-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.detail-badge {
+  position: static;
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 12px;
+}
+
+.detail-title {
+  font-size: clamp(20px, 4vw, 28px);
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+/* 記事画像 */
+.detail-img-wrap {
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #e8f5ee;
+  margin-bottom: 32px;
+}
+
+.detail-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 記事本文 */
+.detail-body {
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--color-text);
+}
+
+.detail-body p {
+  margin-bottom: 1.5em;
+}
+
+.detail-body h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 2em 0 0.8em;
+  padding-left: 14px;
+  border-left: 4px solid var(--color-primary);
+  color: var(--color-text);
+}
+
+.detail-body ul {
+  list-style: disc;
+  padding-left: 1.5em;
+  margin-bottom: 1.5em;
+}
+
+.detail-body ul li {
+  margin-bottom: 0.4em;
+}
+
+/* 戻るボタン */
+.back-wrap {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--color-border);
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 28px;
+  border: 2px solid var(--color-primary);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-primary);
+  transition: all var(--transition);
+}
+
+.back-btn:hover {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* 関連記事 */
+.related-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-primary);
+  display: inline-block;
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 700px) {
+  .related-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}

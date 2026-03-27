@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>アクセス | ふかせ調剤薬局</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="page.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-logo">
+        <a href="index.html">
+          <span class="logo-icon">&#9670;</span>
+          <div class="logo-text">
+            <span class="logo-main">ヘルシーライフクラブ</span>
+            <span class="logo-sub">ふかせ調剤薬局</span>
+          </div>
+        </a>
+      </div>
+      <nav class="nav" id="nav">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">HOME</a></li>
+          <li><a href="news.html" class="nav-link">お知らせ</a></li>
+          <li><a href="about.html" class="nav-link">企業概要</a></li>
+          <li><a href="access.html" class="nav-link active-page">アクセス</a></li>
+          <li><a href="contact.html" class="nav-link nav-contact">お問い合わせ</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="メニューを開く" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <h1 class="page-hero-title">アクセス</h1>
+    </div>
+  </section>
+
+  <nav class="breadcrumb" aria-label="パンくずリスト">
+    <ol class="breadcrumb-list">
+      <li><a href="index.html">HOME</a></li>
+      <li aria-current="page">アクセス</li>
+    </ol>
+  </nav>
+
+  <main class="main">
+    <div class="container page-container">
+      <div class="access-info">
+        <h2 class="section-title">所在地・連絡先</h2>
+        <table class="info-table">
+          <tr><th>住所</th><td>〒501-2104 岐阜県山県市東深瀬664-6</td></tr>
+          <tr><th>電話</th><td><a href="tel:0581230355" style="color:var(--color-primary);font-weight:700;">0581-23-0355</a></td></tr>
+          <tr><th>FAX</th><td>0581-23-0350</td></tr>
+        </table>
+      </div>
+
+      <div class="access-info">
+        <h2 class="section-title">営業時間</h2>
+        <table class="info-table">
+          <tr><th>月・火・水・金</th><td>8:30〜13:00 ／ 15:00〜19:00</td></tr>
+          <tr><th>木曜日</th><td>8:30〜16:30</td></tr>
+          <tr><th>土曜日</th><td>8:30〜12:30</td></tr>
+          <tr><th>定休日</th><td>日曜日・祝祭日</td></tr>
+        </table>
+      </div>
+
+      <!-- Googleマップ埋め込み -->
+      <div class="access-info">
+        <h2 class="section-title">地図</h2>
+        <div class="map-wrap">
+          <iframe
+            src="https://www.google.com/maps?q=岐阜県山県市東深瀬664-6&output=embed"
+            width="100%" height="400" style="border:0; border-radius:12px;"
+            allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="ふかせ調剤薬局 地図">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="logo-icon">&#9670;</span>
+        <div class="logo-text">
+          <span class="logo-main">ヘルシーライフクラブ</span>
+          <span class="logo-sub">ふかせ調剤薬局</span>
+        </div>
+      </div>
+      <nav class="footer-nav">
+        <ul class="footer-nav-list">
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="news.html">お知らせ</a></li>
+          <li><a href="about.html">企業概要</a></li>
+          <li><a href="access.html">アクセス</a></li>
+          <li><a href="contact.html">お問い合わせ</a></li>
+        </ul>
+      </nav>
+      <p class="footer-copy">&copy; 2026 ふかせ調剤薬局 All Rights Reserved.</p>
+    </div>
+  </footer>
+  <script src="page.js"></script>
+</body>
+</html>

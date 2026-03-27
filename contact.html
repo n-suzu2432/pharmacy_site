@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>お問い合わせ | ふかせ調剤薬局</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="page.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-logo">
+        <a href="index.html">
+          <span class="logo-icon">&#9670;</span>
+          <div class="logo-text">
+            <span class="logo-main">ヘルシーライフクラブ</span>
+            <span class="logo-sub">ふかせ調剤薬局</span>
+          </div>
+        </a>
+      </div>
+      <nav class="nav" id="nav">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">HOME</a></li>
+          <li><a href="news.html" class="nav-link">お知らせ</a></li>
+          <li><a href="about.html" class="nav-link">企業概要</a></li>
+          <li><a href="access.html" class="nav-link">アクセス</a></li>
+          <li><a href="contact.html" class="nav-link nav-contact active-page">お問い合わせ</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="メニューを開く" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <h1 class="page-hero-title">お問い合わせ</h1>
+    </div>
+  </section>
+
+  <nav class="breadcrumb" aria-label="パンくずリスト">
+    <ol class="breadcrumb-list">
+      <li><a href="index.html">HOME</a></li>
+      <li aria-current="page">お問い合わせ</li>
+    </ol>
+  </nav>
+
+  <main class="main">
+    <div class="container page-container">
+      <p class="page-lead">お薬に関するご相談・ご質問はお気軽にお問い合わせください。</p>
+
+      <form class="contact-form" id="contact-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="name">お名前 <span class="required">必須</span></label>
+          <input type="text" id="name" name="name" class="form-input" placeholder="山田 太郎" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="email">メールアドレス <span class="required">必須</span></label>
+          <input type="email" id="email" name="email" class="form-input" placeholder="example@email.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tel">電話番号</label>
+          <input type="tel" id="tel" name="tel" class="form-input" placeholder="00-0000-0000">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="subject">件名 <span class="required">必須</span></label>
+          <input type="text" id="subject" name="subject" class="form-input" placeholder="お問い合わせの件名" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="message">お問い合わせ内容 <span class="required">必須</span></label>
+          <textarea id="message" name="message" class="form-textarea" rows="6" placeholder="お問い合わせ内容をご記入ください" required></textarea>
+        </div>
+        <div class="form-submit">
+          <button type="submit" class="submit-btn">送信する</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="logo-icon">&#9670;</span>
+        <div class="logo-text">
+          <span class="logo-main">ヘルシーライフクラブ</span>
+          <span class="logo-sub">ふかせ調剤薬局</span>
+        </div>
+      </div>
+      <nav class="footer-nav">
+        <ul class="footer-nav-list">
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="news.html">お知らせ</a></li>
+          <li><a href="about.html">企業概要</a></li>
+          <li><a href="access.html">アクセス</a></li>
+          <li><a href="contact.html">お問い合わせ</a></li>
+        </ul>
+      </nav>
+      <p class="footer-copy">&copy; 2026 ふかせ調剤薬局 All Rights Reserved.</p>
+    </div>
+  </footer>
+  <script src="page.js"></script>
+</body>
+</html>
