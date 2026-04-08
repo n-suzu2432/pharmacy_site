@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>タイマーアプリ</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: #F8F8F8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #333;
+    }
+
+    .container {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+      padding: 40px 48px;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      color: #4CAF82;
+      margin-bottom: 32px;
+      letter-spacing: 0.05em;
+    }
+
+    /* タブ */
+    .tabs {
+      display: flex;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 32px;
+      border: 2px solid #4CAF82;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px 0;
+      background: #fff;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: #4CAF82;
+      font-weight: 600;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .tab-btn.active {
+      background: #4CAF82;
+      color: #fff;
+    }
+
+    /* ディスプレイ */
+    .display {
+      font-size: 4rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #333;
+      margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .milliseconds {
+      font-size: 1.8rem;
+      color: #999;
+      margin-bottom: 32px;
+    }
+
+    /* 入力エリア（タイマー用） */
+    .timer-input {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+
+    .timer-input input {
+      width: 72px;
+      padding: 8px 4px;
+      text-align: center;
+      font-size: 1.5rem;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .timer-input input:focus {
+      border-color: #4CAF82;
+    }
+
+    .timer-input span {
+      font-size: 1.4rem;
+      color: #666;
+    }
+
+    /* ボタン */
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: #4CAF82;
+      color: #fff;
+    }
+
+    .btn-accent {
+      background: #FF8C42;
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #eee;
+      color: #555;
+    }
+
+    /* ラップ一覧（ストップウォッチ用） */
+    .laps {
+      max-height: 200px;
+      overflow-y: auto;
+      border-top: 1px solid #eee;
+      padding-top: 16px;
+      text-align: left;
+    }
+
+    .lap-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 8px;
+      font-size: 0.9rem;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .lap-item:nth-child(even) {
+      background: #f9f9f9;
+    }
+
+    .lap-num {
+      color: #4CAF82;
+      font-weight: 600;
+      min-width: 48px;
+    }
+
+    /* プログレスリング（タイマー用） */
+    .progress-ring-wrapper {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 24px;
+    }
+
+    .progress-ring-wrapper svg {
+      transform: rotate(-90deg);
+    }
+
+    .progress-ring-bg {
+      fill: none;
+      stroke: #e8f5ee;
+      stroke-width: 10;
+    }
+
+    .progress-ring-bar {
+      fill: none;
+      stroke: #4CAF82;
+      stroke-width: 10;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.5s linear;
+    }
+
+    .progress-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #333;
+    }
+
+    /* アラート */
+    .alert {
+      display: none;
+      background: #FF8C42;
+      color: #fff;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.95rem;
+      margin-top: 16px;
+      animation: pulse 0.6s infinite alternate;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    @keyframes pulse {
+      from { opacity: 1; }
+      to   { opacity: 0.6; }
+    }
+
+    /* セクション表示切替 */
+    .section { display: none; }
+    .section.active { display: block; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>タイマーアプリ</h1>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('stopwatch')">ストップウォッチ</button>
+    <button class="tab-btn" onclick="switchTab('timer')">タイマー</button>
+  </div>
+
+  <!-- ストップウォッチ -->
+  <div id="stopwatch" class="section active">
+    <div class="display" id="sw-display">00:00:00</div>
+    <div class="milliseconds" id="sw-ms">.00</div>
+    <div class="controls">
+      <button class="btn btn-primary" id="sw-start" onclick="swStart()">スタート</button>
+      <button class="btn btn-accent" id="sw-lap" onclick="swLap()" disabled>ラップ</button>
+      <button class="btn btn-secondary" id="sw-reset" onclick="swReset()" disabled>リセット</button>
+    </div>
+    <div class="laps" id="sw-laps"></div>
+  </div>
+
+  <!-- タイマー -->
+  <div id="timer" class="section">
+    <div class="progress-ring-wrapper" id="ring-wrapper">
+      <svg width="180" height="180" viewBox="0 0 180 180">
+        <circle class="progress-ring-bg" cx="90" cy="90" r="80"/>
+        <circle class="progress-ring-bar" id="ring-bar" cx="90" cy="90" r="80"
+          stroke-dasharray="502.65"
+          stroke-dashoffset="0"/>
+      </svg>
+      <div class="progress-center" id="timer-display">00:00</div>
+    </div>
+
+    <div class="timer-input" id="timer-input-area">
+      <input type="number" id="t-hour" min="0" max="99" value="0" placeholder="時">
+      <span>時間</span>
+      <input type="number" id="t-min" min="0" max="59" value="5" placeholder="分">
+      <span>分</span>
+      <input type="number" id="t-sec" min="0" max="59" value="0" placeholder="秒">
+      <span>秒</span>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-primary" id="t-start" onclick="tStart()">スタート</button>
+      <button class="btn btn-secondary" id="t-reset" onclick="tReset()" disabled>リセット</button>
+    </div>
+
+    <div class="alert" id="timer-alert">時間になりました！</div>
+  </div>
+</div>
+
+<script>
+// ---- タブ切替 ----
+function switchTab(tab) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tab).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ---- ストップウォッチ ----
+let swInterval = null;
+let swRunning = false;
+let swElapsed = 0;
+let swLapStart = 0;
+let swLapCount = 0;
+let swLapList = [];
+
+function swFormat(ms) {
+  const h  = Math.floor(ms / 3600000);
+  const m  = Math.floor((ms % 3600000) / 60000);
+  const s  = Math.floor((ms % 60000) / 1000);
+  const cs = Math.floor((ms % 1000) / 10);
+  return {
+    main: `${pad(h)}:${pad(m)}:${pad(s)}`,
+    ms:   `.${pad(cs)}`
+  };
+}
+
+function pad(n) { return String(n).padStart(2, '0'); }
+
+function swRender() {
+  const f = swFormat(swElapsed);
+  document.getElementById('sw-display').textContent = f.main;
+  document.getElementById('sw-ms').textContent = f.ms;
+}
+
+function swStart() {
+  if (!swRunning) {
+    swRunning = true;
+    const startAt = Date.now() - swElapsed;
+    swInterval = setInterval(() => {
+      swElapsed = Date.now() - startAt;
+      swRender();
+    }, 10);
+    document.getElementById('sw-start').textContent = '一時停止';
+    document.getElementById('sw-start').classList.replace('btn-primary', 'btn-accent');
+    document.getElementById('sw-lap').disabled = false;
+    document.getElementById('sw-reset').disabled = false;
+  } else {
+    swRunning = false;
+    clearInterval(swInterval);
+    document.getElementById('sw-start').textContent = 'スタート';
+    document.getElementById('sw-start').classList.replace('btn-accent', 'btn-primary');
+    document.getElementById('sw-lap').disabled = true;
+  }
+}
+
+function swLap() {
+  swLapCount++;
+  const lapTime = swElapsed - swLapStart;
+  swLapList.unshift({ num: swLapCount, lap: lapTime, total: swElapsed });
+  swLapStart = swElapsed;
+
+  const lapsEl = document.getElementById('sw-laps');
+  lapsEl.innerHTML = swLapList.map(l =>
+    `<div class="lap-item">
+      <span class="lap-num">Lap ${l.num}</span>
+      <span>${swFormat(l.lap).main}${swFormat(l.lap).ms}</span>
+      <span style="color:#999">${swFormat(l.total).main}</span>
+    </div>`
+  ).join('');
+}
+
+function swReset() {
+  clearInterval(swInterval);
+  swRunning = false;
+  swElapsed = 0;
+  swLapStart = 0;
+  swLapCount = 0;
+  swLapList = [];
+  swRender();
+  document.getElementById('sw-start').textContent = 'スタート';
+  document.getElementById('sw-start').classList.replace('btn-accent', 'btn-primary');
+  document.getElementById('sw-lap').disabled = true;
+  document.getElementById('sw-reset').disabled = true;
+  document.getElementById('sw-laps').innerHTML = '';
+}
+
+// ---- タイマー ----
+let tInterval = null;
+let tRunning = false;
+let tRemaining = 0;
+let tTotal = 0;
+const CIRCUMFERENCE = 2 * Math.PI * 80; // 502.65
+
+function tFormat(ms) {
+  const h = Math.floor(ms / 3600000);
+  const m = Math.floor((ms % 3600000) / 60000);
+  const s = Math.floor((ms % 60000) / 1000);
+  if (h > 0) return `${pad(h)}:${pad(m)}:${pad(s)}`;
+  return `${pad(m)}:${pad(s)}`;
+}
+
+function tRender() {
+  document.getElementById('timer-display').textContent = tFormat(tRemaining);
+  const ratio = tTotal > 0 ? tRemaining / tTotal : 1;
+  document.getElementById('ring-bar').style.strokeDashoffset =
+    CIRCUMFERENCE * (1 - ratio);
+}
+
+function tGetInput() {
+  const h = parseInt(document.getElementById('t-hour').value) || 0;
+  const m = parseInt(document.getElementById('t-min').value)  || 0;
+  const s = parseInt(document.getElementById('t-sec').value)  || 0;
+  return (h * 3600 + m * 60 + s) * 1000;
+}
+
+function tStart() {
+  if (!tRunning) {
+    if (tRemaining <= 0) {
+      tTotal = tGetInput();
+      if (tTotal <= 0) return;
+      tRemaining = tTotal;
+    }
+    tRunning = true;
+    document.getElementById('timer-alert').classList.remove('show');
+    document.getElementById('timer-input-area').style.display = 'none';
+
+    const endAt = Date.now() + tRemaining;
+    tInterval = setInterval(() => {
+      tRemaining = Math.max(0, endAt - Date.now());
+      tRender();
+      if (tRemaining <= 0) {
+        clearInterval(tInterval);
+        tRunning = false;
+        document.getElementById('t-start').textContent = 'スタート';
+        document.getElementById('t-start').classList.replace('btn-accent', 'btn-primary');
+        document.getElementById('timer-alert').classList.add('show');
+        // アラート音（Web Audio API）
+        playBeep();
+      }
+    }, 100);
+
+    document.getElementById('t-start').textContent = '一時停止';
+    document.getElementById('t-start').classList.replace('btn-primary', 'btn-accent');
+    document.getElementById('t-reset').disabled = false;
+  } else {
+    tRunning = false;
+    clearInterval(tInterval);
+    document.getElementById('t-start').textContent = '再開';
+    document.getElementById('t-start').classList.replace('btn-accent', 'btn-primary');
+  }
+}
+
+function tReset() {
+  clearInterval(tInterval);
+  tRunning = false;
+  tRemaining = 0;
+  tTotal = 0;
+  document.getElementById('ring-bar').style.strokeDashoffset = 0;
+  document.getElementById('timer-display').textContent = '00:00';
+  document.getElementById('t-start').textContent = 'スタート';
+  document.getElementById('t-start').classList.replace('btn-accent', 'btn-primary');
+  document.getElementById('t-reset').disabled = true;
+  document.getElementById('timer-input-area').style.display = 'flex';
+  document.getElementById('timer-alert').classList.remove('show');
+}
+
+function playBeep() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [0, 0.3, 0.6].forEach(offset => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.frequency.value = 880;
+      osc.type = 'sine';
+      gain.gain.setValueAtTime(0.4, ctx.currentTime + offset);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.25);
+      osc.start(ctx.currentTime + offset);
+      osc.stop(ctx.currentTime + offset + 0.3);
+    });
+  } catch(e) {}
+}
+</script>
+</body>
+</html>
