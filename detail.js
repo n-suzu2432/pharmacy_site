@@ -41,21 +41,13 @@ if (article) {
     grid.closest('.related').style.display = 'none';
   } else {
     grid.innerHTML = related.map(r => `
-      <article class="card">
-        <a href="detail.html?id=${r.id}" class="card-link">
-          <div class="card-img-wrap">
-            <img src="${r.img}" alt="${r.title}" class="card-img" loading="lazy"
-                 onerror="this.src='images/placeholder.svg'">
-            <span class="card-badge ${r.badgeClass}">${r.badgeLabel}</span>
-          </div>
-          <div class="card-body">
-            <time class="card-date" datetime="${r.date}">${r.dateLabel}</time>
-            <h2 class="card-title">${r.title}</h2>
-            <p class="card-desc">${r.desc}</p>
-            <span class="card-more">続きを読む →</span>
-          </div>
-        </a>
-      </article>
+      <a href="detail.html?id=${r.id}" class="related-item">
+        <div class="related-item-img-wrap">
+          <img src="${r.img}" alt="${r.title}" class="related-item-img" loading="lazy"
+               onerror="this.src='images/placeholder.svg'">
+        </div>
+        <span class="related-item-title">${r.title}</span>
+      </a>
     `).join('');
   }
 } else {
