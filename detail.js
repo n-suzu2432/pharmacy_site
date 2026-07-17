@@ -14,7 +14,7 @@ const article = ARTICLES.find(a => a.id === id);
 
 if (article) {
   // ページタイトル
-  document.title = article.title + ' | ヘルシーライフ情報 | ふかせ調剤薬局';
+  document.title = article.title + ' | ヘルシーライフ情報 | みんなの調剤薬局';
 
   // パンくずリスト
   document.getElementById('breadcrumb-title').textContent = article.title;

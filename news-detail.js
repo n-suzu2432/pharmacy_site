@@ -13,7 +13,7 @@ const id = parseInt(params.get('id'), 10);
 const item = NEWS.find(n => n.id === id);
 
 if (item) {
-  document.title = item.title + ' | お知らせ | ふかせ調剤薬局';
+  document.title = item.title + ' | お知らせ | みんなの調剤薬局';
   document.getElementById('breadcrumb-title').textContent = item.title;
   document.getElementById('news-date').textContent = item.dateLabel;
   document.getElementById('news-date').setAttribute('datetime', item.date);
