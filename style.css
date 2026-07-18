@@ -982,6 +982,7 @@ ul, ol { list-style: none; }
 @media (max-width: 960px) {
   .hero {
     grid-template-columns: 1fr;
+    grid-template-rows: auto;
     min-height: auto;
   }
   .hero-left {
